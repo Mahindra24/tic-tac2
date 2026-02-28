@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A beautifully designed Tic Tac Toe game playable on desktop and mobile." />
+  <title>Tic Tac Toe — Play Now</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ===== Animated Background Blobs ===== -->
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <!-- ===== Main Container ===== -->
+  <main class="container">
+
+    <!-- Header -->
+    <header class="header">
+      <h1 class="logo">
+        <span class="logo-x">X</span>
+        <span class="logo-divider">|</span>
+        <span class="logo-o">O</span>
+      </h1>
+      <p class="tagline">Tic Tac Toe</p>
+    </header>
+
+    <!-- Scoreboard -->
+    <section class="scoreboard" id="scoreboard">
+      <div class="score-card score-x" id="score-card-x">
+        <span class="score-label">X Wins</span>
+        <span class="score-value" id="score-x">0</span>
+      </div>
+      <div class="score-card score-draw">
+        <span class="score-label">Draws</span>
+        <span class="score-value" id="score-draw">0</span>
+      </div>
+      <div class="score-card score-o" id="score-card-o">
+        <span class="score-label">O Wins</span>
+        <span class="score-value" id="score-o">0</span>
+      </div>
+    </section>
+
+    <!-- Turn Indicator -->
+    <div class="turn-indicator" id="turn-indicator">
+      <span class="turn-marker" id="turn-marker">X</span>
+      <span class="turn-text">'s Turn</span>
+    </div>
+
+    <!-- Game Board -->
+    <section class="board-wrapper">
+      <div class="board" id="board">
+        <button class="cell" data-index="0" id="cell-0" aria-label="Cell 1"></button>
+        <button class="cell" data-index="1" id="cell-1" aria-label="Cell 2"></button>
+        <button class="cell" data-index="2" id="cell-2" aria-label="Cell 3"></button>
+        <button class="cell" data-index="3" id="cell-3" aria-label="Cell 4"></button>
+        <button class="cell" data-index="4" id="cell-4" aria-label="Cell 5"></button>
+        <button class="cell" data-index="5" id="cell-5" aria-label="Cell 6"></button>
+        <button class="cell" data-index="6" id="cell-6" aria-label="Cell 7"></button>
+        <button class="cell" data-index="7" id="cell-7" aria-label="Cell 8"></button>
+        <button class="cell" data-index="8" id="cell-8" aria-label="Cell 9"></button>
+      </div>
+    </section>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button class="btn btn-restart" id="btn-restart">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/></svg>
+        Restart
+      </button>
+      <button class="btn btn-reset-scores" id="btn-reset-scores">
+        <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+        Reset Scores
+      </button>
+    </div>
+
+  </main>
+
+  <!-- ===== Result Modal ===== -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal" id="modal">
+      <div class="modal-icon" id="modal-icon"></div>
+      <h2 class="modal-title" id="modal-title">Winner!</h2>
+      <p class="modal-message" id="modal-message">Player X wins this round!</p>
+      <button class="btn btn-play-again" id="btn-play-again">Play Again</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
